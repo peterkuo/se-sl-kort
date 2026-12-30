@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "SE-SL-AMOUNT-001: Exact whole SEK integer parser (0..100000 SEK), rejecting decimals, grouping spaces, commas, and negatives",
+      "regional": true
+    },
+    "activeMonthsField": {
+      "kind": "field",
+      "basis": "SE-SL-FIELD-MONTHS-001: activeMonths accepts whole integers 1..12 and retracts pass30TotalSek on empty, 0, negative, decimal, or >12",
+      "regional": true
+    },
+    "weekdayDaysField": {
+      "kind": "field",
+      "basis": "SE-SL-FIELD-WEEKDAYS-001: weekdayDays accepts whole integers 0..5 and retracts weeklyCommuteDays on invalid/out-of-range values",
+      "regional": true
+    },
+    "weekendDaysField": {
+      "kind": "field",
+      "basis": "SE-SL-FIELD-WEEKEND-001: weekendDays accepts whole integers 0..2 (keeping weekday+weekend <= 7) and retracts on invalid values",
+      "regional": true
+    },
+    "extraTripsField": {
+      "kind": "field",
+      "basis": "SE-SL-FIELD-EXTRA-001: extraTripsPerMonth accepts whole integers 0..40 and retracts totalTripsPerActiveMonth on invalid values",
+      "regional": true
+    },
+    "singleToPass30MonthlyCliff": {
+      "kind": "boundary",
+      "basis": "SE-SL-BOUNDARY-SINGLE-30D-25: Adult 1-month break-even flips from Single (24 trips = 1032 kr) to 30-day pass (25 trips = 1060 kr)",
+      "regional": true
+    },
+    "pass30ToPass90QuarterlyCliff": {
+      "kind": "boundary",
+      "basis": "SE-SL-BOUNDARY-30D-90D-3M: Adult full-time flips from 2×30d (2120 kr at 2m) to 1×90d (3070 kr at 3m) and back to 4×30d (4240 kr at 4m)",
+      "regional": true
+    },
+    "pass30ToAnnual10v11MonthCliff": {
+      "kind": "boundary",
+      "basis": "SE-SL-BOUNDARY-30D-ANNUAL-11M: Adult commuter flips from 10×30d (10600 kr at 10m) to Annual (11130 kr at 11m and 12m)",
+      "regional": true
+    }
+  }
+}

@@ -1,45 +1,39 @@
-# se-sl-kort
+# SL-kort Kalkylator (`se-sl-kort`)
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+> **Stockholm SL Commuter Pass vs. Single Ticket Calculator (`SE-AB`, `v001 · Beta`)**  
+> 100% client-side, offline-first whole-SEK (`BigInt`) comparison of SL **Enkelbiljett (75 min)**, **30-dagarsbiljett**, **90-dagarsbiljett**, and **Årsbiljett (365 days)** across Stockholm County.
 
-## Page views
+## Official SL Fares (Effective `2025-01-08`, Ordinary Fares Unchanged in `2026`)
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/se-sl-kort/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+| Ticket Type | Adult (`Vuxen`) | Reduced (`Rabatterat`) |
+| --- | ---: | ---: |
+| **Enkelbiljett (75 min)** | 43 kr | 26 kr |
+| **30-dagarsbiljett** | 1 060 kr | 650 kr |
+| **90-dagarsbiljett** | 3 070 kr | 1 880 kr |
+| **Årsbiljett (365 dagar)** | 11 130 kr | 6 830 kr |
 
-## Updates and offline use
+### Reduced (`Rabatterat`) Eligibility
+- **Youth** under 20 years old.
+- **Pensioners** age 65+ (or with official pension certificate).
+- **Under 65 with disability/sickness benefits**: recipients of **sjukersättning** or **aktivitetsersättning** (or equivalent Försäkringskassan benefit certificate) — [SL Förmånstagare & förtidspensionärer](https://sl.se/biljetter/sortiment-och-regler/rabatter/formanstagare-och-fortidspensionarer).
+- **Students age 20+**: studying at least **75% study pace** for a full term in CSN-eligible education with a valid **Mecenat** or **STUK** card bearing the **SL logo** — [SL Studenter över 20 år](https://sl.se/biljetter/sortiment-och-regler/rabatter/studenter-over-20-ar).
 
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
+### Break-Even, Coverage & Methodology
+- **30-Day Break-Even**: The 30-day pass beats single tickets from **25 trips / 30 days** for Adult (`25 × 43 = 1 075 > 1 060`) and from **26 trips / 30 days** for Reduced (exact tie at 25 trips: `25 × 26 = 650 == 650`).
+- **Single-Step Annual Trip Rounding**: Annual commute trips are computed in a single `HALF_UP` rounding step over `activeMonths × 30` active days (`round((weekdayDays + weekendDays) × 2 × activeMonths × 30 / 7) + activeMonths × extraTripsPerMonth`) to prevent cumulative monthly rounding drift.
+- **360 vs. 365 Days Coverage**: Note that `12 × 30-day` and `4 × 90-day` passes cover **360 days**, whereas **Årsbiljett** covers **365 days** (+5 extra days of coverage).
+- **90-Day Consecutive Months Assumption**: `ceil(activeMonths / 3)` assumes **consecutive** active commuting months; scattered non-consecutive months may require additional 90-day passes.
+- **Disclosures & Exclusions**: Excludes visitor short-term passes (24h 180 kr / 72h 360 kr / 7-day 470 kr adult), physical green SL card fee (50 kr), Arlanda C passage supplement (157 kr for 18+, 0 kr under 18), UL/SL combined passes, temporary 2026 state 30-day subsidy (ended 2 Dec 2026), and Skatteverket commuter tax deduction (2026 threshold raised to 15 000 kr, above the 11 130 kr adult annual pass).
+- **Official Sources**: [SL Biljetter & sortiment](https://sl.se/biljetter/sortiment-och-regler/), [SL Studenter 20+](https://sl.se/biljetter/sortiment-och-regler/rabatter/studenter-over-20-ar), [SL Förmånstagare](https://sl.se/biljetter/sortiment-och-regler/rabatter/formanstagare-och-fortidspensionarer).
+- **Privacy**: Default-deny Share (`privacy.share: "none"`) with opt-in scenario sharing (`#shareIncludeScenarioBtn`), zero telemetry or server calls.
 
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
+## Local Development & Verification
 
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
-
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
-
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
-
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
-
-## Development
-
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
-
-```sh
+```powershell
 node tools/prepare-preview.mjs
 node --test tools/verify.mjs
-node tools/preview.mjs
+node ../webapp-kit/tools/test-profile.mjs . --require-confirmed
+node ../webapp-kit/tools/upgrade-fleet.mjs --apps se-sl-kort --rebuild-offline --verify --smoke
 ```
 
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
-
-## Author and license
-
-I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
-
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+Licensed under the MIT License (`LICENSE`). Built by TaiOne.

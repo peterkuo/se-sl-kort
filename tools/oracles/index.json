@@ -1,0 +1,829 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "se-sl-kort",
+  "cases": [
+    {
+      "id": "SE-SL-01-DEFAULT-FULLTIME-11M-ANNUAL-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Adult-43-1060-3070-11130SEK"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "activeMonths": "11",
+        "weekdayDays": "4",
+        "weekendDays": "1",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "singleFareSek": "43",
+        "pass30FareSek": "1060",
+        "pass90FareSek": "3070",
+        "pass365FareSek": "11130",
+        "weeklyCommuteDays": "5",
+        "commuteTripsPer30d": "43",
+        "totalTripsPerActiveMonth": "45",
+        "totalAnnualTrips": "493",
+        "singleTotalSek": "21199",
+        "pass30Count": "11",
+        "pass30TotalSek": "11660",
+        "pass90Count": "4",
+        "pass90TotalSek": "12280",
+        "pass365TotalSek": "11130",
+        "cheapestOptionCode": "3",
+        "bestCostSek": "11130",
+        "secondBestCostSek": "11660",
+        "savingsVsNextBestSek": "530",
+        "savingsVsSingleSek": "10069",
+        "effectiveMonthlyCostSek": "928",
+        "breakEvenSingleVs30dTrips": "25",
+        "breakEvenSingleVsAnnualTrips": "259"
+      },
+      "derivation": [
+        "SL adult tariff (from 2025-01-08): 43 kr single, 1 060 kr 30d, 3 070 kr 90d, 11 130 kr annual.",
+        "Single-step annual rounding: round_half_up(10 × 330 / 7) + 11 × 2 = 471 + 22 = 493 trips/yr.",
+        "Single 21 199 kr, 11×30d 11 660 kr, 4×90d 12 280 kr, Annual 11 130 kr -> Annual wins by 530 kr."
+      ]
+    },
+    {
+      "id": "SE-SL-02-OCCASIONAL-2WD-SINGLE-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Adult-Occasional-Single"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "activeMonths": "11",
+        "weekdayDays": "2",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "weeklyCommuteDays": "2",
+        "commuteTripsPer30d": "17",
+        "totalTripsPerActiveMonth": "19",
+        "totalAnnualTrips": "211",
+        "singleTotalSek": "9073",
+        "pass30TotalSek": "11660",
+        "pass90TotalSek": "12280",
+        "pass365TotalSek": "11130",
+        "cheapestOptionCode": "0",
+        "bestCostSek": "9073",
+        "secondBestCostSek": "11130",
+        "savingsVsNextBestSek": "2057",
+        "savingsVsSingleSek": "0",
+        "effectiveMonthlyCostSek": "756"
+      },
+      "derivation": [
+        "Single-step annual rounding: round_half_up(4 × 330 / 7) + 11 × 2 = 189 + 22 = 211 trips/yr.",
+        "Single 211 × 43 = 9 073 kr beats Annual (11 130 kr) by 2 057 kr."
+      ]
+    },
+    {
+      "id": "SE-SL-03-HYBRID-10M-30DAY-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Adult-10Months-30Day-Wins"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "activeMonths": "10",
+        "weekdayDays": "4",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "commuteTripsPer30d": "34",
+        "totalTripsPerActiveMonth": "36",
+        "totalAnnualTrips": "363",
+        "singleTotalSek": "15609",
+        "pass30Count": "10",
+        "pass30TotalSek": "10600",
+        "pass90Count": "4",
+        "pass90TotalSek": "12280",
+        "pass365TotalSek": "11130",
+        "cheapestOptionCode": "1",
+        "bestCostSek": "10600",
+        "secondBestCostSek": "11130",
+        "savingsVsNextBestSek": "530",
+        "savingsVsSingleSek": "5009",
+        "effectiveMonthlyCostSek": "883"
+      },
+      "derivation": [
+        "10 active months × 1 060 kr = 10 600 kr beats Annual (11 130 kr) by 530 kr and 4×90d (12 280 kr)."
+      ]
+    },
+    {
+      "id": "SE-SL-04-STUDENT-9M-90DAY-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Reduced-26-650-1880-6830SEK"
+      ],
+      "input": {
+        "fareTier": "reduced",
+        "activeMonths": "9",
+        "weekdayDays": "4",
+        "weekendDays": "1",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "singleFareSek": "26",
+        "pass30FareSek": "650",
+        "pass90FareSek": "1880",
+        "pass365FareSek": "6830",
+        "totalTripsPerActiveMonth": "45",
+        "totalAnnualTrips": "404",
+        "singleTotalSek": "10504",
+        "pass30Count": "9",
+        "pass30TotalSek": "5850",
+        "pass90Count": "3",
+        "pass90TotalSek": "5640",
+        "pass365TotalSek": "6830",
+        "cheapestOptionCode": "2",
+        "bestCostSek": "5640",
+        "secondBestCostSek": "5850",
+        "savingsVsNextBestSek": "210",
+        "savingsVsSingleSek": "4864",
+        "effectiveMonthlyCostSek": "470",
+        "breakEvenSingleVs30dTrips": "25",
+        "breakEvenSingleVsAnnualTrips": "263"
+      },
+      "derivation": [
+        "Reduced 9-month academic year: 3 × 90-day (5 640 kr) beats 9 × 30-day (5 850 kr) by 210 kr and Annual (6 830 kr) by 1 190 kr."
+      ]
+    },
+    {
+      "id": "SE-SL-05-ADULT-12M-FULL-YEAR-ANNUAL",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Adult-12Months"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "activeMonths": "12",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "extraTripsPerMonth": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "7",
+        "commuteTripsPer30d": "60",
+        "totalAnnualTrips": "720",
+        "singleTotalSek": "30960",
+        "pass30TotalSek": "12720",
+        "pass90TotalSek": "12280",
+        "pass365TotalSek": "11130",
+        "cheapestOptionCode": "3",
+        "bestCostSek": "11130",
+        "secondBestCostSek": "12280",
+        "savingsVsNextBestSek": "1150",
+        "effectiveMonthlyCostSek": "928"
+      },
+      "derivation": [
+        "12 months daily travel: Annual (11 130 kr) beats 4×90d (12 280 kr) by 1 150 kr and 12×30d (12 720 kr) by 1 590 kr."
+      ]
+    },
+    {
+      "id": "SE-SL-06-ADULT-3M-SEASONAL-90DAY",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Adult-3Months-90Day"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "activeMonths": "3",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "0"
+      },
+      "expected": {
+        "commuteTripsPer30d": "43",
+        "totalAnnualTrips": "129",
+        "singleTotalSek": "5547",
+        "pass30Count": "3",
+        "pass30TotalSek": "3180",
+        "pass90Count": "1",
+        "pass90TotalSek": "3070",
+        "pass365TotalSek": "11130",
+        "cheapestOptionCode": "2",
+        "bestCostSek": "3070",
+        "secondBestCostSek": "3180",
+        "savingsVsNextBestSek": "110"
+      },
+      "derivation": [
+        "3 active months: 1×90d (3 070 kr) beats 3×30d (3 180 kr) by 110 kr."
+      ]
+    },
+    {
+      "id": "SE-SL-07-ADULT-6M-HALF-YEAR-90DAY",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Adult-6Months-90Day"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "activeMonths": "6",
+        "weekdayDays": "4",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "0"
+      },
+      "expected": {
+        "commuteTripsPer30d": "34",
+        "totalAnnualTrips": "206",
+        "singleTotalSek": "8858",
+        "pass30Count": "6",
+        "pass30TotalSek": "6360",
+        "pass90Count": "2",
+        "pass90TotalSek": "6140",
+        "pass365TotalSek": "11130",
+        "cheapestOptionCode": "2",
+        "bestCostSek": "6140",
+        "secondBestCostSek": "6360",
+        "savingsVsNextBestSek": "220"
+      },
+      "derivation": [
+        "6 active months: 2×90d (6 140 kr) beats 6×30d (6 360 kr) by 220 kr."
+      ]
+    },
+    {
+      "id": "SE-SL-08-ADULT-1M-24TRIPS-SINGLE-BELOW-CLIFF",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Adult-BreakEven-24Trips"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "activeMonths": "1",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "24"
+      },
+      "expected": {
+        "totalAnnualTrips": "24",
+        "singleTotalSek": "1032",
+        "pass30TotalSek": "1060",
+        "cheapestOptionCode": "0",
+        "bestCostSek": "1032",
+        "secondBestCostSek": "1060",
+        "savingsVsNextBestSek": "28"
+      },
+      "derivation": [
+        "24 × 43 kr = 1 032 kr < 1 060 kr (30-day) -> Single ticket wins by 28 kr."
+      ]
+    },
+    {
+      "id": "SE-SL-09-ADULT-1M-25TRIPS-30DAY-AT-CLIFF",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Adult-BreakEven-25Trips"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "activeMonths": "1",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "25"
+      },
+      "expected": {
+        "totalAnnualTrips": "25",
+        "singleTotalSek": "1075",
+        "pass30TotalSek": "1060",
+        "cheapestOptionCode": "1",
+        "bestCostSek": "1060",
+        "secondBestCostSek": "1075",
+        "savingsVsNextBestSek": "15"
+      },
+      "derivation": [
+        "25 × 43 kr = 1 075 kr > 1 060 kr (30-day) -> 30-day pass wins by 15 kr."
+      ]
+    },
+    {
+      "id": "SE-SL-10-REDUCED-1M-25TRIPS-EXACT-TIE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Reduced-ExactTie-650SEK"
+      ],
+      "input": {
+        "fareTier": "reduced",
+        "activeMonths": "1",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "25"
+      },
+      "expected": {
+        "totalAnnualTrips": "25",
+        "singleTotalSek": "650",
+        "pass30TotalSek": "650",
+        "cheapestOptionCode": "0",
+        "bestCostSek": "650",
+        "secondBestCostSek": "650",
+        "savingsVsNextBestSek": "0"
+      },
+      "derivation": [
+        "Reduced exact tie: 25 × 26 kr = 650 kr == 30-day pass 650 kr -> Single (0) wins tie-break with 0 kr diff."
+      ]
+    },
+    {
+      "id": "SE-SL-11-REDUCED-1M-26TRIPS-30DAY-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Reduced-26Trips"
+      ],
+      "input": {
+        "fareTier": "reduced",
+        "activeMonths": "1",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "26"
+      },
+      "expected": {
+        "totalAnnualTrips": "26",
+        "singleTotalSek": "676",
+        "pass30TotalSek": "650",
+        "cheapestOptionCode": "1",
+        "bestCostSek": "650",
+        "secondBestCostSek": "676",
+        "savingsVsNextBestSek": "26"
+      },
+      "derivation": [
+        "Reduced 26 × 26 kr = 676 kr > 650 kr -> 30-day pass wins by 26 kr."
+      ]
+    },
+    {
+      "id": "SE-SL-12-ZERO-TRIPS-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-ZeroTrips"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "activeMonths": "12",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "0",
+        "totalAnnualTrips": "0",
+        "singleTotalSek": "0",
+        "pass30TotalSek": "12720",
+        "pass90TotalSek": "12280",
+        "pass365TotalSek": "11130",
+        "cheapestOptionCode": "0",
+        "bestCostSek": "0",
+        "secondBestCostSek": "11130",
+        "savingsVsNextBestSek": "11130",
+        "effectiveMonthlyCostSek": "0"
+      },
+      "derivation": [
+        "0 trips/yr -> Single costs 0 kr and cleanly wins without division errors."
+      ]
+    },
+    {
+      "id": "SE-SL-13-REDUCED-11M-ANNUAL-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Reduced-11Months-Annual"
+      ],
+      "input": {
+        "fareTier": "reduced",
+        "activeMonths": "11",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "0"
+      },
+      "expected": {
+        "totalAnnualTrips": "471",
+        "singleTotalSek": "12246",
+        "pass30TotalSek": "7150",
+        "pass90TotalSek": "7520",
+        "pass365TotalSek": "6830",
+        "cheapestOptionCode": "3",
+        "bestCostSek": "6830",
+        "secondBestCostSek": "7150",
+        "savingsVsNextBestSek": "320",
+        "effectiveMonthlyCostSek": "569"
+      },
+      "derivation": [
+        "Reduced 11 active months: Annual (6 830 kr) beats 11×30d (7 150 kr) by 320 kr."
+      ]
+    },
+    {
+      "id": "SE-SL-14-REDUCED-10M-30DAY-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-Reduced-10Months-30Day"
+      ],
+      "input": {
+        "fareTier": "reduced",
+        "activeMonths": "10",
+        "weekdayDays": "4",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "0"
+      },
+      "expected": {
+        "totalAnnualTrips": "343",
+        "singleTotalSek": "8918",
+        "pass30TotalSek": "6500",
+        "pass90TotalSek": "7520",
+        "pass365TotalSek": "6830",
+        "cheapestOptionCode": "1",
+        "bestCostSek": "6500",
+        "secondBestCostSek": "6830",
+        "savingsVsNextBestSek": "330",
+        "effectiveMonthlyCostSek": "542"
+      },
+      "derivation": [
+        "Reduced 10 active months: 10×30d (6 500 kr) beats Annual (6 830 kr) by 330 kr."
+      ]
+    },
+    {
+      "id": "SE-SL-15-MAX-BOUNDARY-12M-7DAYS-40EXTRA",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-MaxBoundary"
+      ],
+      "input": {
+        "fareTier": "adult",
+        "activeMonths": "12",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "extraTripsPerMonth": "40"
+      },
+      "expected": {
+        "weeklyCommuteDays": "7",
+        "commuteTripsPer30d": "60",
+        "totalTripsPerActiveMonth": "100",
+        "totalAnnualTrips": "1200",
+        "singleTotalSek": "51600",
+        "pass30TotalSek": "12720",
+        "pass90TotalSek": "12280",
+        "pass365TotalSek": "11130",
+        "cheapestOptionCode": "3",
+        "bestCostSek": "11130",
+        "secondBestCostSek": "12280",
+        "savingsVsNextBestSek": "1150",
+        "savingsVsSingleSek": "40470"
+      },
+      "derivation": [
+        "Max bounds (12m, 5 wd + 2 we = 7 days/wk, 40 extra/mo) = 1 200 trips/yr, Single 51 600 kr, Annual 11 130 kr saves 40 470 kr vs Single."
+      ]
+    },
+    {
+      "id": "SE-SL-16-REDUCED-12M-1WD-13EXTRA-SINGLE-ROUNDING-GUARD",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "se-sl-2025-2026",
+      "sourceRefs": [
+        "SL-Tariff-2025-01-08-SingleStep-Annual-Rounding"
+      ],
+      "input": {
+        "fareTier": "reduced",
+        "activeMonths": "12",
+        "weekdayDays": "1",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "13"
+      },
+      "expected": {
+        "weeklyCommuteDays": "1",
+        "totalAnnualTrips": "259",
+        "singleTotalSek": "6734",
+        "pass30TotalSek": "7800",
+        "pass90TotalSek": "7520",
+        "pass365TotalSek": "6830",
+        "cheapestOptionCode": "0",
+        "bestCostSek": "6734",
+        "secondBestCostSek": "6830",
+        "savingsVsNextBestSek": "96"
+      },
+      "derivation": [
+        "Single-step rounding over 12×30 = 360 days: round_half_up(2 × 360 / 7) + 12 × 13 = 103 + 156 = 259 trips.",
+        "Reduced 259 × 26 = 6 734 kr < Annual 6 830 kr -> Single wins by 96 kr (avoids 12× monthly rounding drift)."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "SE-SL-AMOUNT-001: Exact whole SEK integer parser (0..100000 SEK), rejecting decimals, grouping spaces, commas, and negatives",
+      "digits": 0,
+      "decimal": ",",
+      "group": " ",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "100000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1 060",
+        null
+      ],
+      "extra": [
+        [
+          "43",
+          43
+        ],
+        [
+          "1060",
+          1060
+        ],
+        [
+          "11130",
+          11130
+        ],
+        [
+          "43,50",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "activeMonthsField": {
+        "basis": "SE-SL-FIELD-MONTHS-001: activeMonths accepts whole integers 1..12 and retracts pass30TotalSek on empty, 0, negative, decimal, or >12",
+        "field": "activeMonths",
+        "outputId": "pass30TotalSek",
+        "valid": [
+          "11",
+          11660
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "11,5",
+            null
+          ],
+          [
+            "13",
+            null
+          ],
+          [
+            "1",
+            1060
+          ],
+          [
+            "12",
+            12720
+          ]
+        ]
+      },
+      "weekdayDaysField": {
+        "basis": "SE-SL-FIELD-WEEKDAYS-001: weekdayDays accepts whole integers 0..5 and retracts weeklyCommuteDays on invalid/out-of-range values",
+        "field": "weekdayDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "4",
+          5
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "3,5",
+            null
+          ],
+          [
+            "6",
+            null
+          ],
+          [
+            "0",
+            1
+          ],
+          [
+            "5",
+            6
+          ]
+        ]
+      },
+      "weekendDaysField": {
+        "basis": "SE-SL-FIELD-WEEKEND-001: weekendDays accepts whole integers 0..2 (keeping weekday+weekend <= 7) and retracts on invalid values",
+        "field": "weekendDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "1",
+          5
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "1,5",
+            null
+          ],
+          [
+            "3",
+            null
+          ],
+          [
+            "0",
+            4
+          ],
+          [
+            "2",
+            6
+          ]
+        ]
+      },
+      "extraTripsField": {
+        "basis": "SE-SL-FIELD-EXTRA-001: extraTripsPerMonth accepts whole integers 0..40 and retracts totalTripsPerActiveMonth on invalid values",
+        "field": "extraTripsPerMonth",
+        "outputId": "totalTripsPerActiveMonth",
+        "valid": [
+          "2",
+          45
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2,5",
+            null
+          ],
+          [
+            "41",
+            null
+          ],
+          [
+            "0",
+            43
+          ],
+          [
+            "40",
+            83
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "singleToPass30MonthlyCliff": {
+        "basis": "SE-SL-BOUNDARY-SINGLE-30D-25: Adult 1-month break-even flips from Single (24 trips = 1032 kr) to 30-day pass (25 trips = 1060 kr)",
+        "field": "extraTripsPerMonth",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "fareTier": "adult",
+            "activeMonths": "1",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "24"
+          },
+          0
+        ],
+        "at": [
+          {
+            "fareTier": "adult",
+            "activeMonths": "1",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "25"
+          },
+          1
+        ],
+        "after": [
+          {
+            "fareTier": "adult",
+            "activeMonths": "1",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "26"
+          },
+          1
+        ]
+      },
+      "pass30ToPass90QuarterlyCliff": {
+        "basis": "SE-SL-BOUNDARY-30D-90D-3M: Adult full-time flips from 2×30d (2120 kr at 2m) to 1×90d (3070 kr at 3m) and back to 4×30d (4240 kr at 4m)",
+        "field": "activeMonths",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "fareTier": "adult",
+            "activeMonths": "2",
+            "weekdayDays": "5",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "0"
+          },
+          1
+        ],
+        "at": [
+          {
+            "fareTier": "adult",
+            "activeMonths": "3",
+            "weekdayDays": "5",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "0"
+          },
+          2
+        ],
+        "after": [
+          {
+            "fareTier": "adult",
+            "activeMonths": "4",
+            "weekdayDays": "5",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "0"
+          },
+          1
+        ]
+      },
+      "pass30ToAnnual10v11MonthCliff": {
+        "basis": "SE-SL-BOUNDARY-30D-ANNUAL-11M: Adult commuter flips from 10×30d (10600 kr at 10m) to Annual (11130 kr at 11m and 12m)",
+        "field": "activeMonths",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "fareTier": "adult",
+            "activeMonths": "10",
+            "weekdayDays": "4",
+            "weekendDays": "1",
+            "extraTripsPerMonth": "2"
+          },
+          1
+        ],
+        "at": [
+          {
+            "fareTier": "adult",
+            "activeMonths": "11",
+            "weekdayDays": "4",
+            "weekendDays": "1",
+            "extraTripsPerMonth": "2"
+          },
+          3
+        ],
+        "after": [
+          {
+            "fareTier": "adult",
+            "activeMonths": "12",
+            "weekdayDays": "4",
+            "weekendDays": "1",
+            "extraTripsPerMonth": "2"
+          },
+          3
+        ]
+      }
+    }
+  }
+}
