@@ -2,7 +2,7 @@ const messages = {
   sv: {
     name: 'Svenska',
     appTitle: 'SL-kort Kalkylator',
-    regionBadge: 'SE · SL 2026',
+    regionBadge: 'SE · SL 2027',
     help: 'Hjälp & inställningar',
     language: 'Språk',
     share: 'Dela app-länk',
@@ -27,7 +27,7 @@ const messages = {
     storageRecoverBtn: 'Rensa sparade data',
     storageRecovered: 'Sparade data rensade',
     errorRecovery: 'Oväntat fel. Återställ inmatningar eller ladda om sidan.',
-    lawReviewText: 'SL:s ordinarie biljettpriser gäller sedan 2025-01-08 (oförändrade ordinarie priser 2026). Kontrollera aktuella priser på sl.se vid framtida taxeändringar.',
+    lawReviewText: 'SL:s ordinarie biljettpriser gäller sedan 2025-01-08 (oförändrade ordinarie priser 2026 och 2027). Kontrollera aktuella priser på sl.se vid framtida taxeändringar.',
 
     heroLabel: 'Billigaste SL-biljetten på 12 månader',
     perYearSuffix: ' / år',
@@ -83,16 +83,16 @@ const messages = {
     insightAnnualWinsFmt: 'Årsbiljett ({annual}, 365 dagar) vinner med {savings} mot {next} ({nextCost}) och sparar {vsSingle} mot enkelbiljetter ({single}).',
 
     invalidIntFmt: 'Ange ett heltal mellan {min} och {max}.',
-    dateNotApplicableHint: 'Datumet ligger utanför giltighetsperioden för SL-taxan 2025–2026.',
+    dateNotApplicableHint: 'Datumet ligger utanför giltighetsperioden för SL-taxan 2025–2027.',
 
     formulaRuleBar: 'Exakt heltalsaritmetik i SEK (BigInt HALF_UP/CEIL) · 12×30 d / 4×90 d = 360 d vs. År 365 d · 90 d antar sammanhängande månader',
     traceLabel: 'Aktivt regelset:',
-    disclaimerShort: 'Vägledande jämförelse utifrån SL:s ordinarie biljettpriser (sedan 2025-01-08). Exkluderar Arlandapassage (157 kr), korttidsbiljetter, kombinerade UL/SL-biljetter och skatteavdrag.',
+    disclaimerShort: 'Vägledande jämförelse utifrån SL:s ordinarie biljettpriser (sedan 2025-01-08, oförändrade 2027). Exkluderar Arlandapassage (162 kr fr.o.m. 7 jan 2027), korttidsbiljetter, UL/SL-biljetter och skatteavdrag.',
 
-    rulesHeading: 'Officiella SL-priser (sedan 2025-01-08, oförändrade 2026)',
+    rulesHeading: 'Officiella SL-priser (sedan 2025-01-08, oförändrade 2026–2027)',
     rulesBody: 'Vuxen: Enkelbiljett 75 min = 43 kr, 30-dagarsbiljett = 1 060 kr, 90-dagarsbiljett = 3 070 kr, Årsbiljett (365 dagar) = 11 130 kr. Rabatterat (ungdom <20 år, pensionär 65+, <65 år med sjukersättning/aktivitetsersättning samt student 20+ som studerar minst 75 % på hel termin vid CSN-berättigad utbildning med Mecenat- eller STUK-kort med SL-logotyp): Enkel = 26 kr, 30-dagars = 650 kr, 90-dagars = 1 880 kr, Årsbiljett = 6 830 kr. 30-dagarsbiljett lönar sig från 25 resor/30 d för vuxen och från 26 resor/30 d för rabatterat (exakt lika vid 25 resor = 650 kr).',
-    scopeHeading: 'Avgränsning, 360 vs 365 dagar, Arlanda & Skatteverket 2026',
-    scopeBody: 'Jämför SL:s ordinarie pendlingsbiljetter i Stockholms län. 12 × 30-dagars- och 4 × 90-dagarsbiljetter täcker 360 dagar medan årsbiljetten täcker 365 dagar (+5 dagars giltighet); 90-dagarsberäkningen antar sammanhängande aktiva månader. Korttidsbiljetter (24 h 180 kr, 72 h 360 kr, 7 dagar 470 kr vuxen), grönt SL-kort (50 kr), Arlandapassage (157 kr/passage för 18+, 0 kr <18 år), kombinerade UL/SL-biljetter samt den tillfälliga statliga 30-dagarssubventionen (1 juli–2 dec 2026) ingår inte. Enligt Skatteverket höjdes avdragsgränsen för arbetsresor till 15 000 kr för inkomstår 2026 (upp från 11 000 kr år 2025), så ett SL-årskort ensamt når inte upp till gränsen.',
+    scopeHeading: 'Avgränsning, 360 vs 365 dagar, Arlanda & Skatteverket 2026–2027',
+    scopeBody: 'Jämför SL:s ordinarie pendlingsbiljetter i Stockholms län. 12 × 30-dagars- och 4 × 90-dagarsbiljetter täcker 360 dagar medan årsbiljetten täcker 365 dagar (+5 dagars giltighet); 90-dagarsberäkningen antar sammanhängande aktiva månader. Korttidsbiljetter (24 h 180 kr, 72 h 360 kr, 7 dagar 470 kr vuxen), grönt SL-kort (50 kr), Arlandapassage (157 kr t.o.m. 6 jan 2027, 162 kr/passage fr.o.m. 7 jan 2027 för 18+, 0 kr <18 år), kombinerade UL/SL-biljetter (höjs 7 jan 2027), vårterminsbiljett för studenter 20+ (2 000 kr, 11 jan–13 jun 2027) samt den utgångna tillfälliga statliga 30-dagarssubventionen (1 juli–2 dec 2026) ingår inte. Enligt Skatteverket höjdes avdragsgränsen för arbetsresor till 15 000 kr fr.o.m. inkomstår 2026 (upp från 11 000 kr år 2025), så ett SL-årskort ensamt når inte upp till gränsen.',
     disclaimerHeading: 'Ansvarsfriskrivning & integritet',
     disclaimerBody: 'Alla beräkningar sker 100 % lokalt i din webbläsare utan serveranrop. Delningsknappen delar som standard endast app-länken utan dina resdagar eller belopp om du inte uttryckligen aktiverar scenario-delning. Kontrollera alltid slutgiltiga priser på sl.se.',
 
@@ -140,7 +140,7 @@ const messages = {
   en: {
     name: 'English',
     appTitle: 'Stockholm SL Pass Calculator',
-    regionBadge: 'SE · SL 2026',
+    regionBadge: 'SE · SL 2027',
     help: 'Help & settings',
     language: 'Language',
     share: 'Share app link',
@@ -165,7 +165,7 @@ const messages = {
     storageRecoverBtn: 'Reset saved data',
     storageRecovered: 'Saved data cleared',
     errorRecovery: 'Unexpected error. Reset inputs or reload the page.',
-    lawReviewText: 'Official SL ordinary fares effective since 2025-01-08 (ordinary fares unchanged in 2026). Check sl.se for any future tariff adjustments.',
+    lawReviewText: 'Official SL ordinary fares effective since 2025-01-08 (ordinary fares unchanged in 2026 and 2027). Check sl.se for any future tariff adjustments.',
 
     heroLabel: 'Cheapest SL ticket over 12 months',
     perYearSuffix: ' / yr',
@@ -221,16 +221,16 @@ const messages = {
     insightAnnualWinsFmt: 'Annual Pass ({annual}, 365 days) wins by {savings} over {next} ({nextCost}) and saves {vsSingle} compared to Single Tickets ({single}).',
 
     invalidIntFmt: 'Enter a whole number between {min} and {max}.',
-    dateNotApplicableHint: 'Evaluation date is outside the active 2025–2026 SL tariff period.',
+    dateNotApplicableHint: 'Evaluation date is outside the active 2025–2027 SL tariff period.',
 
     formulaRuleBar: 'Exact whole-SEK integer math (BigInt HALF_UP/CEIL) · 12×30d / 4×90d = 360d vs. Annual 365d · 90d assumes consecutive months',
     traceLabel: 'Active ruleset:',
-    disclaimerShort: 'Indicative comparison using official SL ordinary fares (effective 2025-01-08). Excludes Arlanda passage fee (SEK 157), short-term passes, UL/SL combined passes, and tax deductions.',
+    disclaimerShort: 'Indicative comparison using official SL ordinary fares (effective 2025-01-08, unchanged in 2027). Excludes Arlanda passage fee (SEK 162 from 7 Jan 2027), short-term passes, UL/SL combined passes, and tax deductions.',
 
-    rulesHeading: 'Official SL Fares (Effective 2025-01-08, Unchanged in 2026)',
+    rulesHeading: 'Official SL Fares (Effective 2025-01-08, Unchanged in 2026–2027)',
     rulesBody: 'Adult: Single ticket (75 min) = SEK 43, 30-day pass = SEK 1,060, 90-day pass = SEK 3,070, Annual pass (365 days) = SEK 11,130. Reduced (youth under 20, pensioners 65+, age <65 receiving sjukersättning/aktivitetsersättning with Försäkringskassan certificate, or students 20+ studying ≥75% full term in CSN-eligible education with a Mecenat or STUK card bearing the SL logo): Single = SEK 26, 30-day = SEK 650, 90-day = SEK 1,880, Annual = SEK 6,830. The 30-day pass beats single tickets from 25 trips/30d (adult) and from 26 trips/30d (reduced; exact tie at 25 trips = SEK 650).',
-    scopeHeading: 'Scope, 360 vs 365 Days, Arlanda & Skatteverket 2026',
-    scopeBody: 'Compares SL ordinary commuter tickets across Stockholm County. Note that 12 × 30-day and 4 × 90-day passes cover 360 days whereas the Annual pass covers 365 days (+5 extra days), and 90-day pass counts assume consecutive active months. Excludes visitor short-term passes (24h SEK 180, 72h SEK 360, 7-day SEK 470 adult), physical green SL card fee (SEK 50), Arlanda C passage supplement (SEK 157 per passage for age 18+, SEK 0 under 18), UL/SL combined passes, and the expired 2026 state 30-day subsidy (1 Jul–2 Dec 2026). Skatteverket raised the commuter tax deduction threshold from SEK 11,000 (2025) to SEK 15,000 for income year 2026, so an SL adult annual pass (SEK 11,130) alone does not exceed the 2026 threshold.',
+    scopeHeading: 'Scope, 360 vs 365 Days, Arlanda & Skatteverket 2026–2027',
+    scopeBody: 'Compares SL ordinary commuter tickets across Stockholm County. Note that 12 × 30-day and 4 × 90-day passes cover 360 days whereas the Annual pass covers 365 days (+5 extra days), and 90-day pass counts assume consecutive active months. Excludes visitor short-term passes (24h SEK 180, 72h SEK 360, 7-day SEK 470 adult), physical green SL card fee (SEK 50), Arlanda C passage supplement (SEK 157 through 6 Jan 2027; SEK 162 from 7 Jan 2027 for age 18+, SEK 0 under 18), UL/SL combined passes (increased 7 Jan 2027), spring-term student ticket (SEK 2,000, 11 Jan–13 Jun 2027), and the expired 2026 state 30-day subsidy (1 Jul–2 Dec 2026). Skatteverket raised the commuter tax deduction threshold from SEK 11,000 (2025) to SEK 15,000 from income year 2026 onward, so an SL adult annual pass (SEK 11,130) alone does not exceed the threshold.',
     disclaimerHeading: 'Disclaimer & Privacy',
     disclaimerBody: 'All calculations run 100% locally in your browser with zero network requests. Share defaults to the public app URL only without your travel days or costs unless you explicitly opt in. Always verify final prices at sl.se.',
 

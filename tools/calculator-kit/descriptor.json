@@ -11,21 +11,21 @@
   "LAW_META": {
     "region": "SE",
     "jurisdiction": "SE-AB",
-    "taxYear": 2026,
+    "taxYear": 2027,
     "effectiveFrom": "2025-01-08",
-    "effectiveTo": "2027-01-07",
-    "reviewDue": "2027-01-07",
+    "effectiveTo": "2027-12-31",
+    "reviewDue": "2028-01-01",
     "authority": "SL (Storstockholms Lokaltrafik / Trafikförvaltningen, Region Stockholm)",
     "officialUrl": "https://sl.se/biljetter/sortiment-och-regler/",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Europe/Stockholm",
     "sources": [
-      "SL (Storstockholms Lokaltrafik) ordinarie biljettpriser gällande från 2025-01-08 (oförändrade ordinarie priser 2026): Enkelbiljett 75 min 43 kr (vuxen) / 26 kr (rabatterat), 30-dagarsbiljett 1 060 kr / 650 kr, 90-dagarsbiljett 3 070 kr / 1 880 kr, Årsbiljett 365 dagar 11 130 kr / 6 830 kr (https://sl.se/biljetter/sortiment-och-regler/).",
+      "SL (Storstockholms Lokaltrafik / Region Stockholm) ordinarie biljettpriser gällande från 2025-01-08 (oförändrade ordinarie priser 2026 och 2027): Enkelbiljett 75 min 43 kr (vuxen) / 26 kr (rabatterat), 30-dagarsbiljett 1 060 kr / 650 kr, 90-dagarsbiljett 3 070 kr / 1 880 kr, Årsbiljett 365 dagar 11 130 kr / 6 830 kr (https://sl.se/biljetter/sortiment-och-regler/).",
       "SL rabatterat pris gäller för ungdomar under 20 år, pensionärer (65+ eller pensionärsintyg), förmånstagare under 65 år med sjukersättning eller aktivitetsersättning (Försäkringskassans intyg: https://sl.se/biljetter/sortiment-och-regler/rabatter/formanstagare-och-fortidspensionarer) samt studenter 20+ som studerar minst 75 % på hel termin vid CSN-berättigad utbildning med giltigt Mecenat- eller STUK-kort med SL-logotyp (https://sl.se/biljetter/sortiment-och-regler/rabatter/studenter-over-20-ar).",
-      "Skatteverket (skatteverket.se): Beloppsgränsen för avdrag för resor till och från arbetet höjdes från 11 000 kr (inkomstår 2025) till 15 000 kr för inkomstår 2026 — ett SL årskort vuxen (11 130 kr) ensamt når därför inte upp till avdragsgränsen 2026."
+      "Skatteverket (skatteverket.se): Beloppsgränsen för avdrag för resor till och från arbetet höjdes från 11 000 kr (inkomstår 2025) till 15 000 kr från och med inkomstår 2026 — ett SL årskort vuxen (11 130 kr) ensamt når därför inte upp till avdragsgränsen."
     ],
     "exclusions": [
-      "Jämför SL:s ordinarie enkelbiljett, 30-dagars-, 90-dagars- och årsbiljett inom Stockholms län. Exkluderar korttidsbiljetter (24 h 180 kr, 72 h 360 kr, 7 dagar 470 kr vuxen), grönt SL-kort (50 kr), Arlandapassage (157 kr per passage för 18+, 0 kr under 18 år), kombinerade UL/SL-biljetter samt den tillfälliga statliga 30-dagarssubventionen (1 juli–2 december 2026)."
+      "Jämför SL:s ordinarie enkelbiljett, 30-dagars-, 90-dagars- och årsbiljett inom Stockholms län. Exkluderar korttidsbiljetter (24 h 180 kr, 72 h 360 kr, 7 dagar 470 kr vuxen), grönt SL-kort (50 kr), Arlandapassage (157 kr t.o.m. 6 jan 2027, 162 kr fr.o.m. 7 jan 2027 för 18+, 0 kr under 18 år), kombinerade UL/SL-biljetter (höjs fr.o.m. 7 jan 2027), vårterminsbiljett för studenter 20+ (2 000 kr, 11 jan–13 jun 2027) samt den utgångna tillfälliga statliga 30-dagarssubventionen (1 juli–2 december 2026)."
     ],
     "assumptions": [
       "Alla belopp beräknas exakt i hela svenska kronor (SEK, BigInt, HALF_UP/CEIL). Varje pendlingsdag räknas som 2 enkelresor (tur och retur). Årsresor beräknas i ett enda avrundningssteg över aktiva dagar (aktiva månader × 30): round_half_up(veckoresor × aktiva månader × 30 / 7) + aktiva månader × extra resor. Observera att 12 × 30-dagars- och 4 × 90-dagarsbiljetter täcker 360 dagar medan årsbiljetten täcker 365 dagar (+5 dagar), samt att 90-dagarsberäkningen ceil(aktiva månader / 3) antar sammanhängande aktiva pendlingsmånader."
@@ -33,9 +33,9 @@
   },
   "ruleSets": [
     {
-      "id": "se-sl-2025-2026",
+      "id": "se-sl-2025-2027",
       "from": "2025-01-08",
-      "toExclusive": "2027-01-08",
+      "toExclusive": "2028-01-01",
       "paramsRef": "sl2026"
     }
   ],

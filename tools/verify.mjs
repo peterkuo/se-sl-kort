@@ -117,14 +117,14 @@ test('strict whole-integer parser & sign-after-rounding fmtSek', () => {
 test('LAW_META statutory metadata and reviewDue boundary in Europe/Stockholm', () => {
   assert.equal(LAW_META.region, 'SE');
   assert.equal(LAW_META.jurisdiction, 'SE-AB');
-  assert.equal(LAW_META.taxYear, 2026);
+  assert.equal(LAW_META.taxYear, 2027);
   assert.equal(LAW_META.effectiveFrom, '2025-01-08');
-  assert.equal(LAW_META.effectiveTo, '2027-01-07');
-  assert.equal(LAW_META.reviewDue, '2027-01-07');
+  assert.equal(LAW_META.effectiveTo, '2027-12-31');
+  assert.equal(LAW_META.reviewDue, '2028-01-01');
   assert.equal(LAW_META.timeZone, 'Europe/Stockholm');
   assert.equal(LAW_META.officialUrl, 'https://sl.se/biljetter/sortiment-och-regler/');
 
-  const dueDaySthlm = new Date('2027-01-07T00:00:00+01:00');
+  const dueDaySthlm = new Date('2028-01-01T00:00:00+01:00');
   assert.equal(isLawReviewDue(new Date(+dueDaySthlm - 1)), false);
   assert.equal(isLawReviewDue(dueDaySthlm), true);
   assert.equal(isLawReviewDue(new Date(+dueDaySthlm + 86400000)), true);

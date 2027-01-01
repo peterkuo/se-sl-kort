@@ -6,7 +6,7 @@
       "id": "SE-SL-01-DEFAULT-FULLTIME-11M-ANNUAL-WINS",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Adult-43-1060-3070-11130SEK"
       ],
@@ -51,7 +51,7 @@
       "id": "SE-SL-02-OCCASIONAL-2WD-SINGLE-WINS",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Adult-Occasional-Single"
       ],
@@ -87,7 +87,7 @@
       "id": "SE-SL-03-HYBRID-10M-30DAY-WINS",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Adult-10Months-30Day-Wins"
       ],
@@ -123,7 +123,7 @@
       "id": "SE-SL-04-STUDENT-9M-90DAY-WINS",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Reduced-26-650-1880-6830SEK"
       ],
@@ -164,7 +164,7 @@
       "id": "SE-SL-05-ADULT-12M-FULL-YEAR-ANNUAL",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Adult-12Months"
       ],
@@ -197,7 +197,7 @@
       "id": "SE-SL-06-ADULT-3M-SEASONAL-90DAY",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Adult-3Months-90Day"
       ],
@@ -230,7 +230,7 @@
       "id": "SE-SL-07-ADULT-6M-HALF-YEAR-90DAY",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Adult-6Months-90Day"
       ],
@@ -263,7 +263,7 @@
       "id": "SE-SL-08-ADULT-1M-24TRIPS-SINGLE-BELOW-CLIFF",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Adult-BreakEven-24Trips"
       ],
@@ -291,7 +291,7 @@
       "id": "SE-SL-09-ADULT-1M-25TRIPS-30DAY-AT-CLIFF",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Adult-BreakEven-25Trips"
       ],
@@ -319,7 +319,7 @@
       "id": "SE-SL-10-REDUCED-1M-25TRIPS-EXACT-TIE",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Reduced-ExactTie-650SEK"
       ],
@@ -347,7 +347,7 @@
       "id": "SE-SL-11-REDUCED-1M-26TRIPS-30DAY-WINS",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Reduced-26Trips"
       ],
@@ -375,7 +375,7 @@
       "id": "SE-SL-12-ZERO-TRIPS-BOUNDARY",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-ZeroTrips"
       ],
@@ -407,7 +407,7 @@
       "id": "SE-SL-13-REDUCED-11M-ANNUAL-WINS",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Reduced-11Months-Annual"
       ],
@@ -438,7 +438,7 @@
       "id": "SE-SL-14-REDUCED-10M-30DAY-WINS",
       "kind": "normal",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-Reduced-10Months-30Day"
       ],
@@ -469,7 +469,7 @@
       "id": "SE-SL-15-MAX-BOUNDARY-12M-7DAYS-40EXTRA",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-MaxBoundary"
       ],
@@ -503,7 +503,7 @@
       "id": "SE-SL-16-REDUCED-12M-1WD-13EXTRA-SINGLE-ROUNDING-GUARD",
       "kind": "boundary",
       "origin": "independent-hand-calculation",
-      "ruleVersion": "se-sl-2025-2026",
+      "ruleVersion": "se-sl-2025-2027",
       "sourceRefs": [
         "SL-Tariff-2025-01-08-SingleStep-Annual-Rounding"
       ],
